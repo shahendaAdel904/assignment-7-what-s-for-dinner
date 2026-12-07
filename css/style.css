@@ -1,0 +1,134 @@
+:root {
+  color-scheme: light;
+}
+
+.themeOrange {
+  --bs-theme-base: #ff5a00;
+  --bs-theme-fg: #ea580c;
+  --bs-theme-fg-emphasis: #c2410c;
+  --bs-theme-bg: #ff5a00;
+  --bs-theme-bg-subtle: #ffeedd;
+  --bs-theme-bg-muted: #ffe2c4;
+  --bs-theme-border: #ffd2a8;
+  --bs-theme-focus-ring: #ff8a4c;
+  --bs-theme-contrast: #fff;
+}
+
+.appBody {
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(180deg, #fffaf2, #fff5e6);
+}
+
+.fgOrange {
+  color: #ff5a00;
+}
+.starIcon {
+  color: #facc15;
+}
+
+.logoCircle {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.headerBtn {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.15rem;
+}
+.btn.headerBtn {
+  color: #212529;
+  background-color: transparent;
+}
+.btn.headerBtn:hover,
+.btn.headerBtn:focus-visible {
+  color: #ff5a00;
+  background-color: #ffeedd;
+}
+.btn.headerBtn:active {
+  color: #c2410c;
+  background-color: #ffe2c4;
+}
+
+img.avatar {
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ff5a00;
+}
+
+.recipeCard {
+  border-radius: 1.75rem;
+}
+
+.recipeImage {
+  min-height: 420px;
+  background-size: cover;
+  background-position: center;
+  background-color: #ffd9b8;
+}
+.recipeImage.noImage {
+  background-image: linear-gradient(135deg, #ffb27a, #d45500);
+}
+.statsBox {
+  border-radius: 1.25rem;
+}
+
+.iconBtn {
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.15rem;
+  border-radius: 1rem;
+}
+
+.warningBar {
+  margin-bottom: 1.25rem;
+  border-inline-start: 4px solid #dc2626 !important;
+}
+
+.nav-underline {
+  --bs-nav-underline-link-active-color: #ff5a00;
+}
+.tabScroll {
+  height: 27rem;
+  overflow-x: hidden;
+}
+
+.ingredientsBox {
+  background: linear-gradient(135deg, #fff5e8, #fffbf0);
+  border-radius: 1.25rem;
+}
+
+.numCircle {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+.numLarge {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.4rem;
+}
+
+.nutriBox {
+  background: #f8fafc;
+  border-radius: 1rem;
+}
+.iconTile {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+}
+
+.tipItem {
+  background: #fffbeb;
+  border-inline-start: 4px solid #f59e0b !important;
+  border-radius: 0.875rem;
+}
+
+.btnGradient {
+  background-image: linear-gradient(90deg, #ff5a00, #ff3d3d);
+  border: 0;
+  border-radius: 0.875rem;
+}
+.btnGradient:hover {
+  filter: brightness(0.95);
+}

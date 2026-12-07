@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What's For Dinner</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="appBody min-vh-100">
+
+  <nav class="navbar bg-white border-bottom">
+    <div class="container">
+      <div class="d-flex align-items-center gap-5">
+        <div class="logoCircle themeOrange theme-contrast rounded-circle d-flex align-items-center justify-content-center fs-xl">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+        <div>
+          <h1 class="h4 fw-bold mb-0">What's For Dinner</h1>
+          <small class="fg-3">Your daily meal inspiration</small>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-text theme-inverse headerBtn p-0" title="Saved"><i class="fa-solid fa-bookmark"></i></button>
+        <button type="button" class="btn btn-text theme-inverse headerBtn p-0" title="History"><i class="fa-solid fa-clock-rotate-left"></i></button>
+        <button type="button" class="btn btn-text theme-inverse headerBtn p-0" title="Settings"><i class="fa-solid fa-gear"></i></button>
+        <img src="images/avatar.jpg" alt="Profile" class="avatar avatar-lg" />
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-9">
+    <article class="recipeCard card border-0 shadow-lg overflow-hidden">
+      <div class="row g-0">
+
+        <div class="lg:col-5">
+          <div id="mealImage" class="recipeImage h-100 d-flex flex-column justify-content-between p-7">
+            <span id="rating" class="badge bg-white fg-body rounded-pill fs-md px-6 py-3 align-self-start"></span>
+
+            <div class="statsBox bg-white bg-90 p-5 d-flex justify-content-around text-center">
+              <div>
+                <div class="fs-2xl fgOrange"><i class="fa-solid fa-clock"></i></div>
+                <small class="d-block fg-3 mt-2">Prep Time</small>
+                <strong id="prepTime"></strong>
+              </div>
+              <div>
+                <div class="fs-2xl fg-danger"><i class="fa-solid fa-fire-burner"></i></div>
+                <small class="d-block fg-3 mt-2">Cook Time</small>
+                <strong id="cookTime"></strong>
+              </div>
+              <div>
+                <div class="fs-2xl fg-primary"><i class="fa-solid fa-users"></i></div>
+                <small class="d-block fg-3 mt-2">Servings</small>
+                <strong id="servings"></strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-7 p-7 lg:p-11 d-flex flex-column">
+          <div class="d-flex gap-3 mb-5">
+            <span id="difficulty" class="badge badge-subtle theme-success rounded-pill fs-sm"></span>
+            <span id="cuisine" class="badge badge-subtle theme-primary rounded-pill fs-sm"></span>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-start gap-5">
+            <h2 id="mealName" class="fs-4xl fw-bold"></h2>
+            <div class="d-flex gap-3">
+              <button id="bookmarkBtn" class="btn btn-subtle themeOrange iconBtn p-0" title="Save"><i class="fa-solid fa-bookmark"></i></button>
+              <button id="shareBtn" class="btn btn-subtle themeOrange iconBtn p-0" title="Share"><i class="fa-solid fa-share-nodes"></i></button>
+            </div>
+          </div>
+          <p id="mealDesc" class="fg-3 fs-lg mb-5"></p>
+
+          <div id="warning" class="alert theme-danger warningBar border-0 d-none align-items-center" role="alert">
+            <i class="fa-solid fa-triangle-exclamation fs-lg"></i>
+            <div>
+              <strong class="d-block">Extended Preparation Time</strong>
+              <span>This recipe requires more than 45 minutes to prepare. Plan accordingly!</span>
+            </div>
+          </div>
+
+          <ul class="nav nav-underline nav-fill border-bottom" role="tablist">
+            <li class="nav-item"><button type="button" class="tabBtn nav-link fw-semibold active" data-panel="ingredientsPanel"><i class="fa-solid fa-list-check"></i> Ingredients</button></li>
+            <li class="nav-item"><button type="button" class="tabBtn nav-link fw-semibold" data-panel="instructionsPanel"><i class="fa-solid fa-book-open"></i> Instructions</button></li>
+            <li class="nav-item"><button type="button" class="tabBtn nav-link fw-semibold" data-panel="nutritionPanel"><i class="fa-solid fa-chart-pie"></i> Nutrition</button></li>
+            <li class="nav-item"><button type="button" class="tabBtn nav-link fw-semibold" data-panel="tipsPanel"><i class="fa-solid fa-lightbulb"></i> Chef's Tips</button></li>
+          </ul>
+
+          <div class="tab-content flex-grow-1 pt-5">
+            <div class="tab-pane active tabScroll overflow-y-auto" id="ingredientsPanel">
+              <div id="ingredientsList" class="ingredientsBox px-6 py-3"></div>
+            </div>
+            <div class="tab-pane tabScroll overflow-y-auto" id="instructionsPanel">
+              <div id="instructionsList"></div>
+            </div>
+            <div class="tab-pane tabScroll overflow-y-auto" id="nutritionPanel">
+              <div id="nutritionList" class="row g-5"></div>
+            </div>
+            <div class="tab-pane tabScroll overflow-y-auto" id="tipsPanel">
+              <div id="tipsList"></div>
+            </div>
+          </div>
+
+          <div class="border-top pt-7">
+            <button id="tryBtn" class="btnGradient btn btn-solid themeOrange btn-lg fw-bold"><i class="fa-solid fa-rotate"></i> Try Another Recipe</button>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
